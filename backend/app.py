@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import threading
 from datetime import datetime
 from typing import Literal, Optional
@@ -54,6 +55,12 @@ def filters(dept: Optional[int] = None, cat: Optional[str] = None,
 
 def now() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+@app.get("/api/health", tags=["system"])
+def health():
+    """Liveness check; on Render it also reports which Git commit is deployed."""
+    return {"status": "ok", "commit": os.environ.get("RENDER_GIT_COMMIT", "local")}
 
 
 # ---------------------------------------------------------------------------

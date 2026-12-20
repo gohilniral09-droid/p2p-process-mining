@@ -1,0 +1,55 @@
+# Records every release as a GitHub deployment to the "production" environment.
+# Render builds and deploys the app itself on each push to main; this workflow waits
+# until Render serves exactly this commit, runs a smoke test, and marks the deployment
+# as successful (or failed) on GitHub, with a link to the live app.
+name: Deploy to Render
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+env:
+  APP_URL: https://p2p-process-mining.onrender.com
+
+jobs:
+  production:
+    name: Production (Render)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://p2p-process-mining.onrender.com
+    steps:
+      - name: Wait for Render to serve this commit
+        run: |
+          for i in $(seq 1 60); do
+            live=$(curl -s --max-time 60 "$APP_URL/api/health" \
+              | python3 -c "import sys, json; print(json.load(sys.stdin).get('commit', ''))" 2>/dev/null || true)
+            echo "Check $i: live commit = ${live:-not reachable yet}"
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "Render is serving $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Render did not serve commit $GITHUB_SHA within 15 minutes"
+          exit 1
+
+      - name: Smoke test the live app
+        run: |
+          curl -fsS --max-time 60 "$APP_URL/" -o /dev/null
+          curl -fsS --max-time 60 "$APP_URL/api/overview" | python3 -c "
+          import sys, json
+          k = json.load(sys.stdin)['kpis']
+          assert k['cases'] > 0, 'no cases in the live database'
+          print(f\"Live app OK: {k['cases']} cases, happy path {k['happy_path_pct']}%\")
+          "

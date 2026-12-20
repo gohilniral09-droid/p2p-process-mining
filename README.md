@@ -1,5 +1,10 @@
 # P2P Lens: Procure-to-Pay Process Mining & Improvement Case Study
 
+[![Deploy to Render](https://github.com/gohilniral09-droid/p2p-process-mining/actions/workflows/deploy.yml/badge.svg)](https://github.com/gohilniral09-droid/p2p-process-mining/deployments/production)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite&logoColor=white)
+
 ### 🔗 [Live demo: p2p-process-mining.onrender.com](https://p2p-process-mining.onrender.com)
 <sub>Hosted on a free plan: if the app has been idle, the first load takes 30–60 seconds while it wakes up.</sub>
 
@@ -189,6 +194,7 @@ p2p-lens/
 ├── docs/           6 BA documents · bpmn/ · sql/
 ├── tests/          uat_api_check.py
 ├── tools/          render_bpmn.py · export_sql.py · capture_screenshots.py
+├── .github/        workflows/deploy.yml (records each Render release as a GitHub deployment)
 ├── data/           p2p.db (generated, git-ignored)
 ├── run.ps1 · run.sh · requirements.txt
 ```
