@@ -9,7 +9,12 @@
   <link rel="stylesheet" href="/assets/css/app.css">
   <script>
     // apply saved theme before paint (no flash)
-    (function () { var t = localStorage.getItem('p2p-theme'); if (t) document.documentElement.dataset.theme = t; })();
+    // ?theme=dark|light in the URL wins (used for screenshots and shared links)
+    (function () {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'dark' || q === 'light') ? q : localStorage.getItem('p2p-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    })();
   </script>
 </head>
 <body>

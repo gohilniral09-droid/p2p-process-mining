@@ -12,6 +12,8 @@
 > (approval bottlenecks, maverick buying, invoice blocks, lost Skonto) are modelled on typical findings in
 > P2P process-mining projects.
 
+![Executive overview: KPIs, value at stake and findings generated from the data](docs/screenshots/01_overview.png)
+
 ---
 
 ## The headline findings
@@ -27,6 +29,36 @@
 | 7 | **15 duplicate invoices paid twice** | Same supplier, amount, 30-day window | €106k |
 
 **€299k annual value at stake** → TO-BE business case: **€250k/yr, payback 5.8 months, 3-year ROI 526%**.
+
+---
+
+## Screenshots
+
+### Process map: discovered from 31,175 events, not drawn by hand
+Line width shows how often a path is taken. Red-bordered steps are rework or exceptions; curved lines
+jumping backwards are loops such as retroactive POs and duplicate invoices.
+
+![Process map discovered from the event log](docs/screenshots/02_process_map.png)
+
+### Bottlenecks: where purchases wait, and for whom
+![Approval heatmap by department and level, trend over the year](docs/screenshots/03_bottlenecks.png)
+
+### Case explorer: the full story of a single purchase
+A maverick purchase: the invoice arrives first, gets blocked, and the PO is created 9 days later.
+
+![Case drawer with event timeline](docs/screenshots/04_case_explorer.png)
+
+### What-if simulator: the TO-BE business case
+![Simulator with improvement levers, savings, payback and ROI](docs/screenshots/05_simulator.png)
+
+### Improvement backlog: prioritised, owned, audited
+![Kanban backlog with MoSCoW priority, owner and value](docs/screenshots/06_backlog.png)
+
+### SQL Lab: every insight is backed by a documented query
+![SQL Lab with query library and results](docs/screenshots/07_sql_lab.png)
+
+### Dark mode
+![Executive overview in dark mode](docs/screenshots/08_overview_dark.png)
 
 ---
 
@@ -151,7 +183,7 @@ p2p-lens/
 ├── frontend/       index.html · assets/css/app.css · assets/js/{app,core,charts}.js · assets/js/pages/*
 ├── docs/           6 BA documents · bpmn/ · sql/
 ├── tests/          uat_api_check.py
-├── tools/          render_bpmn.py · export_sql.py
+├── tools/          render_bpmn.py · export_sql.py · capture_screenshots.py
 ├── data/           p2p.db (generated, git-ignored)
 ├── run.ps1 · run.sh · requirements.txt
 ```
