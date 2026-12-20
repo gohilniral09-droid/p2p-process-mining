@@ -81,6 +81,30 @@ def get_process_map(variant: Optional[str] = None, f: an.Filters = Depends(filte
     return an.process_map(conn, f, variant)
 
 
+@app.get("/api/event-log.csv", tags=["process mining"])
+def export_event_log(f: an.Filters = Depends(filters), conn=Depends(get_conn)):
+    """The (filtered) event log in the standard case / activity / timestamp format.
+
+    Ready to import into process-mining tools such as Celonis, Disco, ProM or PM4Py.
+    """
+    w, p = f.where("c")
+    data = db.rows(conn, f"""
+        SELECT e.case_id, e.activity, e.ts AS timestamp, e.resource, e.department,
+               c.category, s.name AS supplier, c.amount_eur
+        FROM event_log e
+        JOIN cases c ON c.id = e.case_id
+        JOIN suppliers s ON s.id = c.supplier_id
+        WHERE {w}
+        ORDER BY e.case_id, e.ts, e.id""", p)
+    buf = io.StringIO()
+    out = csv.DictWriter(buf, fieldnames=["case_id", "activity", "timestamp", "resource", "department",
+                                          "category", "supplier", "amount_eur"])
+    out.writeheader()
+    out.writerows(data)
+    return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
+                             headers={"Content-Disposition": "attachment; filename=p2p_event_log.csv"})
+
+
 @app.get("/api/variants", tags=["process mining"])
 def get_variants(limit: int = Query(20, ge=1, le=100), f: an.Filters = Depends(filters), conn=Depends(get_conn)):
     return an.variants(conn, f, limit)

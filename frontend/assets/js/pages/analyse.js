@@ -137,6 +137,8 @@ export async function processMap(view, { isCurrent }) {
     <label class="select" style="flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink-2);font-weight:500">Variant
       <select id="pmVar" style="max-width:300px"><option value="">All variants (${fmt.int(m.cases)} cases)</option>${vs.variants.map((v, i) =>
         `<option value="${esc(v.variant)}" ${v.variant === pmState.variant ? 'selected' : ''}>#${i + 1} · ${fmt.int(v.cases)} cases (${fmt.pct(v.share)})</option>`).join('')}</select></label>
+    <span class="spacer"></span>
+    <a class="btn" href="/api/event-log.csv${qs()}" download title="Event log in case / activity / timestamp format: import into Celonis, Disco, ProM or PM4Py">${icon('download')} Event log (CSV)</a>
   </div>
   <div class="pm-layout">
     <div class="card" style="padding:8px"><div class="pm-canvas" id="pmCanvas"></div></div>
@@ -196,7 +198,8 @@ function drawMap(el, m, side) {
     if (pmState.mode === 'perf') return e.median_hours == null ? css('--axis') : perfColor(e.median_hours);
     return seq(0.45 + 0.55 * Math.sqrt(e.count / maxC));
   }
-  // edges (thin first so thick paths are on top)
+  // edges (thin first so thick paths are on top); labels are placed afterwards without collisions
+  const labels = [];
   [...shown].sort((a, b) => a.count - b.count).forEach(e => {
     const p = edgePath(e.source, e.target);
     const w = 1.2 + 9 * Math.sqrt(e.count / maxC);
@@ -207,8 +210,23 @@ function drawMap(el, m, side) {
       ['Transitions', fmt.int(e.count)], ['Share of cases', fmt.pct((100 * e.count) / m.cases)],
       ...(e.median_hours != null ? [['Median wait', fmt.hours(e.median_hours)], ['Mean wait', fmt.hours(e.mean_hours)]] : [])]);
     svg += `<g class="pm-edge" data-tip="${esc(tip)}"><path class="hit" d="${p.d}" stroke-width="${Math.max(12, w + 6)}"/>
-      <path class="vis" d="${p.d}" stroke="${col}" stroke-width="${w}" stroke-opacity=".9" stroke-linecap="round" marker-end="url(#ah${colors.indexOf(col)})"/>
-      ${label ? `<text x="${p.mid[0]}" y="${p.mid[1] + 3.5}" text-anchor="middle" style="fill:${ink2}">${esc(label)}</text>` : ''}</g>`;
+      <path class="vis" d="${p.d}" stroke="${col}" stroke-width="${w}" stroke-opacity=".9" stroke-linecap="round" marker-end="url(#ah${colors.indexOf(col)})"/></g>`;
+    if (label) labels.push({ text: label, x: p.mid[0], y: p.mid[1], count: e.count, tip });
+  });
+  // edge labels: biggest paths first; nudge away from nodes and other labels, skip if no room (tooltip remains)
+  const boxes = Object.keys(LAYOUT).filter(a => nodes[a]).map(a => { const [x, y] = pos(a); return [x - NW / 2, y - NH / 2, x + NW / 2, y + NH / 2]; });
+  const hit = (b) => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  const NUDGE = [[0, 0], [0, -15], [0, 15], [-22, 0], [22, 0], [0, -30], [0, 30], [-34, 0], [34, 0]];
+  labels.sort((a, b) => b.count - a.count).forEach(l => {
+    const lw = 7 * l.text.length + 10, lh = 16;
+    for (const [dx, dy] of NUDGE) {
+      const cx = l.x + dx, cy = l.y + dy, b = [cx - lw / 2, cy - lh / 2, cx + lw / 2, cy + lh / 2];
+      if (hit(b) || b[0] < 0 || b[2] > W) continue;
+      boxes.push(b);
+      svg += `<g class="pm-label" data-tip="${esc(l.tip)}"><rect x="${b[0]}" y="${b[1]}" width="${lw}" height="${lh}" rx="5" fill="${surface}" fill-opacity=".92" stroke="${hair}"/>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" style="fill:${ink2}">${esc(l.text)}</text></g>`;
+      break;
+    }
   });
   // nodes
   for (const a of Object.keys(LAYOUT)) {

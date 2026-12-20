@@ -105,6 +105,13 @@ s, m = call("POST", "/api/sql/run", {"sql": "SELECT * FROM pragma_table_info('ca
 check("TC-21 authorizer blocks PRAGMA", s == 400 and "not allowed" in m)
 check("TC-19b data unchanged", call("POST", "/api/sql/run", {"sql": "SELECT COUNT(*) FROM cases"})[1]["rows"][0][0] == ov["kpis"]["cases"])
 
+# TC-24: event-log export (standard process-mining format)
+s, log = call("GET", "/api/event-log.csv")
+lines = log.splitlines() if isinstance(log, str) else []
+check("TC-24 event log export (case/activity/timestamp)", s == 200 and lines[0].startswith("case_id,activity,timestamp")
+      and len(lines) - 1 == call("POST", "/api/sql/run", {"sql": "SELECT COUNT(*) FROM event_log"})[1]["rows"][0][0],
+      f"{len(lines) - 1} events")
+
 # TC-22: performance
 slow = []
 for p in ["/api/overview", "/api/process-map", "/api/variants", "/api/bottlenecks", "/api/compliance",

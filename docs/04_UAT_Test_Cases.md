@@ -42,8 +42,12 @@
 | TC-21 | NFR-02 | Authorizer | Run `SELECT * FROM pragma_table_info('cases')` | Rejected: "not allowed in the read-only SQL Lab" | ✅ Pass |
 | TC-22 | NFR-01 | Performance | Measure API response of each dashboard view | Every call < 1 s (max measured ≈ 220 ms) | ✅ Pass |
 | TC-23 | NFR-04 | Dark mode | Toggle theme | All views readable; charts re-coloured; choice remembered | ✅ Pass |
+| TC-24 | US-02 | Event-log export | Click "Event log (CSV)" on the Process map | CSV with case_id, activity, timestamp, resource; row count equals `SELECT COUNT(*) FROM event_log`; respects filters | ✅ Pass |
+| TC-25 | NFR-04 | Mobile layout | Open every view at 375 px width | No sideways scrolling; content stacks in one column | ✅ Pass |
 
-**Result:** 23 / 23 passed · 0 open defects · release recommended.
+> Automated: 22 API checks (`tests/uat_api_check.py`) run on every push via GitHub Actions. UI-only cases (drag & drop, CSV download, scenario load, dark mode, mobile) were executed manually in the browser.
+
+**Result:** 25 / 25 passed · 0 open defects · release recommended.
 
 ## 3. Defect log (release 1.0, during testing)
 | ID | Found in | Description | Severity | Fix | Status |
@@ -52,6 +56,8 @@
 | D-02 | TC-05 | Arrowheads grew with line width and covered labels | Low | Arrow size fixed in user-space units | Closed |
 | D-03 | TC-10 | Case IDs wrapped at the hyphen in narrow tables | Low | No-wrap on ID / amount / date columns | Closed |
 | D-04 | TC-21 | Authorizer error message was technical ("authorization denied") | Low | Mapped to a business-readable message | Closed |
+| D-05 | TC-05 | Edge labels overlapped near the approval loop (e.g. "315" and "107" ran together) | Low | Labels placed largest-first with collision avoidance and a background pill | Closed |
+| D-06 | TC-25 | Simulator scrolled sideways on phones (two-column layout did not collapse) | Medium | Layout stacks to one column below 1080 px | Closed |
 
 ## 4. Prepared test cases: phase 2 (ERP configuration, E2 – E5)
 | TC | Story | Scenario | Expected result |

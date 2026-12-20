@@ -1,0 +1,43 @@
+# Runs the automated UAT checks on every push and pull request:
+# builds the synthetic dataset, starts the app and runs tests/uat_api_check.py against it.
+name: UAT checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uat:
+    name: UAT checks (Python 3.11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate the synthetic dataset
+        run: python -m backend.generate_data
+
+      - name: Start the app
+        run: |
+          python -m uvicorn backend.app:app --port 8000 &
+          for i in $(seq 1 30); do
+            curl -fs http://127.0.0.1:8000/api/health && exit 0
+            sleep 1
+          done
+          echo "::error::App did not start"; exit 1
+
+      - name: Run UAT checks
+        run: python tests/uat_api_check.py http://127.0.0.1:8000

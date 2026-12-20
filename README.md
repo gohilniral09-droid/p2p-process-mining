@@ -18,7 +18,8 @@
   <img src="https://img.shields.io/badge/SQLite-15%20tables-003B57?logo=sqlite&logoColor=white" alt="SQLite"/>
   <img src="https://img.shields.io/badge/JavaScript-no%20framework-F7DF1E?logo=javascript&logoColor=black" alt="Vanilla JavaScript"/>
   <img src="https://img.shields.io/badge/BPMN-2.0-FC5D0D?logo=camunda&logoColor=white" alt="BPMN 2.0"/>
-  <img src="https://img.shields.io/badge/UAT-21%2F21%20checks%20passing-16A34A" alt="UAT checks passing"/>
+  <a href="https://github.com/gohilniral09-droid/p2p-process-mining/actions/workflows/tests.yml"><img src="https://github.com/gohilniral09-droid/p2p-process-mining/actions/workflows/tests.yml/badge.svg" alt="UAT checks"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155" alt="MIT licence"/></a>
 </p>
 
 <p>
@@ -171,7 +172,7 @@ pie showData
 | Area | View | The question it answers |
 |---|---|---|
 | **Analyse** | 📊 Executive overview | How healthy is P2P, and where is the money? |
-| | 🗺️ Process map | What does the process *really* look like? |
+| | 🗺️ Process map | What does the process *really* look like? (event log downloadable as CSV) |
 | | 🔀 Variants | Which paths do purchases take, and how far from the happy path? |
 | | ⏱️ Bottlenecks | Who and what makes purchases wait? |
 | | 🛡️ Compliance | Where is procurement bypassed? |
@@ -316,7 +317,7 @@ erDiagram
 - Every chart hand-built in SVG: tooltips, crosshairs, no chart library
 - Colour-blind-safe palette, validated for light *and* dark mode
 - Responsive layout, deep links (`#/cases/C-001011`)
-- 21 automated UAT checks, each view responds in < 1 s
+- 22 automated UAT checks run on every push (GitHub Actions); each view responds in < 1 s
 
 </td>
 </tr>
@@ -355,7 +356,7 @@ sequenceDiagram
 | 📄 | [**01 · Business Requirements Document**](docs/01_Business_Requirements_Document.md) | Objectives, scope, stakeholders (RACI), FR/NFR with MoSCoW, GDPR, KPIs, risks |
 | 🔄 | [**02 · Process Analysis AS-IS / TO-BE**](docs/02_Process_Analysis_AS-IS_TO-BE.md) | Method, SIPOC, BPMN models, pain points and root causes, solution scoring, business case |
 | 🧩 | [**03 · User Stories**](docs/03_User_Stories.md) | Epics and stories with Gherkin acceptance criteria |
-| ✅ | [**04 · UAT Test Cases**](docs/04_UAT_Test_Cases.md) | 23 test cases traced back to the requirements |
+| ✅ | [**04 · UAT Test Cases**](docs/04_UAT_Test_Cases.md) | 25 test cases traced back to the requirements, plus the defect log |
 | 📢 | [**05 · Findings & Recommendations**](docs/05_Findings_and_Recommendations.md) | Management summary and roadmap |
 | 🗃️ | [**06 · Data Model & Method**](docs/06_Data_Model_and_Method.md) | ER model, event-log design, KPI definitions, data-generation assumptions |
 | 🗺️ | [**BPMN AS-IS**](docs/bpmn/as_is.svg) · [**BPMN TO-BE**](docs/bpmn/to_be.svg) | Swimlane models with 6 lanes, numbered pain points and improvements |
@@ -406,7 +407,7 @@ With the app running:
 python tests/uat_api_check.py http://127.0.0.1:8000
 ```
 
-21 checks: KPI reconciliation against SQL, filters, note persistence, input validation, audit trail,
+22 checks: KPI reconciliation against SQL, filters, note persistence, input validation, audit trail, event-log export,
 saved scenarios, SQL sandbox security (DELETE / multi-statement / PRAGMA rejected) and performance (each view < 1 s).
 
 </details>
@@ -425,6 +426,7 @@ saved scenarios, SQL sandbox security (DELETE / multi-statement / PRAGMA rejecte
 | `GET` | `/api/initiatives.csv` | Excel-ready export (semicolon, UTF-8 BOM) |
 | `POST` | `/api/simulate` · `/api/scenarios` | Business-case simulation and saved scenarios |
 | `POST` | `/api/sql/run` | Read-only SQL sandbox |
+| `GET` | `/api/event-log.csv` | Event log (case, activity, timestamp, resource): import into Celonis, Disco, ProM or PM4Py |
 | `GET` | `/api/health` | Liveness check and deployed commit |
 
 Full interactive docs: **[/docs](https://p2p-process-mining.onrender.com/docs)**
@@ -442,9 +444,9 @@ p2p-process-mining/
 ├── docs/           6 BA documents · bpmn/ · sql/ · screenshots/
 ├── tests/          uat_api_check.py
 ├── tools/          render_bpmn.py · export_sql.py · capture_screenshots.py
-├── .github/        workflows/deploy.yml (records each Render release as a GitHub deployment)
+├── .github/        workflows/tests.yml (UAT checks on every push) · deploy.yml (Render release → GitHub deployment)
 ├── data/           p2p.db (generated, git-ignored)
-└── run.ps1 · run.sh · requirements.txt
+└── run.ps1 · run.sh · requirements.txt · LICENSE
 ```
 
 </details>
@@ -480,7 +482,7 @@ p2p-process-mining/
   <a href="https://p2p-process-mining.onrender.com"><img src="https://img.shields.io/badge/Live%20demo-open-2563EB?style=for-the-badge&logo=render&logoColor=white" alt="Live demo"/></a>
 </p>
 
-<sub>If this case study was useful, a ⭐ on the repo is appreciated.</sub>
+<sub>If this case study was useful, a ⭐ on the repo is appreciated · Released under the <a href="LICENSE">MIT licence</a>.</sub>
 
 <a href="#top">⬆ Back to top</a>
 

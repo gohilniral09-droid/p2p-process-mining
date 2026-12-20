@@ -37,7 +37,7 @@ export async function simulator(view, { isCurrent }) {
   sim.levers ??= { ...def.levers };
   sim.assumptions ??= { ...def.assumptions };
   view.innerHTML = `
-  <div class="grid" style="grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start">
+  <div class="grid sim-layout">
     <div class="card"><div class="card-head"><div><h3>TO-BE levers</h3><p>Each lever is evaluated against the actual 2025 cases</p></div></div>
       <div id="levers">${LEVERS.map(l => `<div class="lever"><div class="lever-top"><label for="lv-${l.key}">${l.label}</label><output id="o-${l.key}"></output></div>
         <p>${l.help}</p><input type="range" id="lv-${l.key}" data-k="${l.key}" min="${l.min}" max="${l.max}" step="${l.step}" value="${sim.levers[l.key]}"></div>`).join('')}
