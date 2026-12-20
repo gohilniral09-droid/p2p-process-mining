@@ -58,7 +58,7 @@ async function route() {
   await renderCurrent(rest);
 }
 
-async function renderCurrent(args = []) {
+async function renderCurrent(args = [], attempt = 0) {
   const view = $('#view');
   const my = ++renderSeq;
   view.classList.remove('fade-in'); void view.offsetWidth; view.classList.add('fade-in');
@@ -67,7 +67,16 @@ async function renderCurrent(args = []) {
     applyIcons(view);
   } catch (e) {
     console.error(e);
-    if (my === renderSeq) view.innerHTML = `<div class="card"><div class="empty">Could not load this page: ${esc(e.message)}</div></div>`;
+    if (my !== renderSeq) return;
+    // the free hosting tier sleeps when idle: retry quietly once before showing an error
+    if (attempt < 2) { setTimeout(() => { if (my === renderSeq) renderCurrent(args, attempt + 1); }, 1500 * (attempt + 1)); return; }
+    view.innerHTML = `<div class="card error-card"><div class="error-ic">${'<i data-icon="alert"></i>'}</div>
+      <h3>The server is waking up</h3>
+      <p>This demo runs on a free server that naps when nobody is around. It usually needs about 30 seconds to wake up.</p>
+      <button class="btn primary" id="retryBtn"><i data-icon="history"></i>Try again</button>
+      <p class="faint" style="font-size:12px;margin-top:10px">Technical detail: ${esc(e.message)}</p></div>`;
+    applyIcons(view);
+    $('#retryBtn').addEventListener('click', () => renderCurrent(args));
   }
 }
 

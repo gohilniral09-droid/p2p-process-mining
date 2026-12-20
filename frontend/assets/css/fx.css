@@ -303,3 +303,9 @@ input[type=range] { accent-color: #2f86e8; cursor: pointer; }
 @media print { .story, .scroll-progress, .explore, .cmdk-trigger { display: none; } }
 .spark svg { animation: wipe 1.4s var(--ease-out) both .3s; }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.error-card { max-width: 520px; margin: 40px auto; text-align: center; padding: 32px 28px; }
+.error-card h3 { font-size: 18px; margin: 12px 0 6px; }
+.error-card p { color: var(--ink-2); margin: 0 auto 16px; max-width: 42ch; }
+.error-ic { width: 52px; height: 52px; margin: 0 auto; border-radius: 16px; display: grid; place-items: center; background: var(--warn-soft); color: var(--warn-ink);
+  animation: float 3s ease-in-out infinite; }
+.error-ic i { width: 24px; height: 24px; }
