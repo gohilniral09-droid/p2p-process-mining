@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P2P Lens · Procure-to-Pay Process Mining</title>
+  <meta name="description" content="Procure-to-Pay process mining, bottleneck analysis and improvement business case. Portfolio project by Niral Gohil, Business Analyst.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><circle cx='13' cy='13' r='6' fill='none' stroke='white' stroke-width='3'/><path d='M18 18l7 7' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script>
+    // apply saved theme before paint (no flash)
+    (function () { var t = localStorage.getItem('p2p-theme'); if (t) document.documentElement.dataset.theme = t; })();
+  </script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/overview">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="var(--accent)"/><circle cx="13" cy="13" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M18 18l7 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>P2P Lens</strong><small>Process Intelligence</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <div class="nav-group">Analyse</div>
+      <a href="#/overview" data-page="overview"><i data-icon="grid"></i>Executive overview</a>
+      <a href="#/process" data-page="process"><i data-icon="flow"></i>Process map</a>
+      <a href="#/variants" data-page="variants"><i data-icon="branch"></i>Variants</a>
+      <a href="#/bottlenecks" data-page="bottlenecks"><i data-icon="clock"></i>Bottlenecks</a>
+      <a href="#/compliance" data-page="compliance"><i data-icon="shield"></i>Compliance</a>
+      <a href="#/payments" data-page="payments"><i data-icon="euro"></i>Payments &amp; cash</a>
+      <a href="#/suppliers" data-page="suppliers"><i data-icon="truck"></i>Suppliers</a>
+      <a href="#/cases" data-page="cases"><i data-icon="search"></i>Case explorer</a>
+      <div class="nav-group">Improve</div>
+      <a href="#/simulator" data-page="simulator"><i data-icon="sliders"></i>What-if simulator</a>
+      <a href="#/backlog" data-page="backlog"><i data-icon="kanban"></i>Improvement backlog</a>
+      <div class="nav-group">Tools</div>
+      <a href="#/sql" data-page="sql"><i data-icon="db"></i>SQL Lab</a>
+      <a href="#/docs" data-page="docs"><i data-icon="doc"></i>BA deliverables</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="company" id="company"></div>
+      <div class="author">Case study by <strong>Niral Gohil</strong><br>Business Analyst</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation"><i data-icon="menu"></i></button>
+      <div class="page-head">
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSub" class="muted"></p>
+      </div>
+      <div class="filters" id="filters">
+        <label class="select"><span>Department</span><select id="fDept"><option value="">All departments</option></select></label>
+        <label class="select"><span>Category</span><select id="fCat"><option value="">All categories</option></select></label>
+        <label class="select"><span>From</span><select id="fStart"></select></label>
+        <label class="select"><span>To</span><select id="fEnd"></select></label>
+        <button class="ghost-btn" id="fReset" title="Reset filters">Reset</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><i data-icon="moon"></i></button>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<div id="drawer" class="drawer" aria-hidden="true"><div class="drawer-backdrop" data-close></div><section class="drawer-panel" role="dialog" aria-modal="true"></section></div>
+<div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><section class="modal-panel" role="dialog" aria-modal="true"></section></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
