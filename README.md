@@ -1,135 +1,400 @@
-# P2P Lens: Procure-to-Pay Process Mining & Improvement Case Study
+<!-- ============================== HEADER ============================== -->
+<div align="center">
 
-[![Deploy to Render](https://github.com/gohilniral09-droid/p2p-process-mining/actions/workflows/deploy.yml/badge.svg)](https://github.com/gohilniral09-droid/p2p-process-mining/deployments/production)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite&logoColor=white)
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,50:1E3A8A,100:2563EB&height=220&section=header&animation=fadeIn&text=P2P%20Lens&fontSize=60&fontColor=FFFFFF&fontAlignY=38&desc=Procure-to-Pay%20Process%20Mining%20%C2%B7%20BA%20Case%20Study&descSize=18&descAlignY=60" width="100%" alt="P2P Lens: Procure-to-Pay Process Mining, Business Analysis Case Study"/>
 
-### 🔗 [Live demo: p2p-process-mining.onrender.com](https://p2p-process-mining.onrender.com)
-<sub>Hosted on a free plan: if the app has been idle, the first load takes 30–60 seconds while it wakes up.</sub>
+<a href="https://p2p-process-mining.onrender.com">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3500&pause=900&color=2563EB&center=true&vCenter=true&width=720&lines=3%2C400%20purchases%20%C2%B7%2031%2C175%20events%20%C2%B7%20one%20real%20process;Only%2066%25%20follow%20the%20designed%20happy%20path;%E2%82%AC299k%20a%20year%20at%20stake%2C%20found%20in%20the%20data;AS-IS%20%E2%86%92%20TO-BE%20%E2%86%92%20business%20case%20%E2%86%92%20backlog" alt="Animated summary: 3,400 purchases, 31,175 events; only 66% follow the happy path; €299k a year at stake"/>
+</a>
 
-> A full business-analysis case study, delivered as a working product: from raw ERP records to a
-> discovered process, quantified pain points, a TO-BE design with a business case, and a tracked
-> improvement backlog.
+<p>
+  <a href="https://p2p-process-mining.onrender.com"><img src="https://img.shields.io/badge/▶%20Live%20demo-p2p--process--mining.onrender.com-2563EB?style=for-the-badge&logo=render&logoColor=white" alt="Live demo"/></a>
+</p>
 
-**Company:** Nordwerk Industrietechnik GmbH, a *fictional* German manufacturer (≈ 450 employees).
-**Scope:** Procure-to-Pay, fiscal year 2025: 3,400 purchases, 31,175 events, €17.45M spend.
-**Author:** Niral Gohil, Business Analyst.
+<p>
+  <a href="https://github.com/gohilniral09-droid/p2p-process-mining/actions/workflows/deploy.yml"><img src="https://github.com/gohilniral09-droid/p2p-process-mining/actions/workflows/deploy.yml/badge.svg" alt="Deploy to Render"/></a>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11"/>
+  <img src="https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/SQLite-15%20tables-003B57?logo=sqlite&logoColor=white" alt="SQLite"/>
+  <img src="https://img.shields.io/badge/JavaScript-no%20framework-F7DF1E?logo=javascript&logoColor=black" alt="Vanilla JavaScript"/>
+  <img src="https://img.shields.io/badge/BPMN-2.0-FC5D0D?logo=camunda&logoColor=white" alt="BPMN 2.0"/>
+  <img src="https://img.shields.io/badge/UAT-21%2F21%20checks%20passing-16A34A" alt="UAT checks passing"/>
+</p>
 
-> ⚠️ All data is **synthetic** (generated with a fixed seed) and the company is fictional. The patterns
-> (approval bottlenecks, maverick buying, invoice blocks, lost Skonto) are modelled on typical findings in
-> P2P process-mining projects.
+<p>
+  <a href="#-the-story-in-30-seconds"><b>Story</b></a> ·
+  <a href="#-key-findings"><b>Findings</b></a> ·
+  <a href="#-screenshots"><b>Screenshots</b></a> ·
+  <a href="#-how-it-works"><b>How it works</b></a> ·
+  <a href="#-ba-deliverables"><b>BA deliverables</b></a> ·
+  <a href="#-run-it-locally"><b>Run it</b></a> ·
+  <a href="#-skills-demonstrated"><b>Skills</b></a>
+</p>
 
-![Executive overview: KPIs, value at stake and findings generated from the data](docs/screenshots/01_overview.png)
+</div>
 
----
+> [!NOTE]
+> **Nordwerk Industrietechnik GmbH is a fictional company and all data is synthetic** (generated with a fixed seed).
+> The patterns it contains (approval bottlenecks, maverick buying, invoice blocks, lost Skonto) are modelled on
+> typical findings in real Procure-to-Pay process-mining projects.
 
-## The headline findings
+<br/>
 
-| # | Finding | Evidence | Value |
-|---|---|---|---|
-| 1 | Only **66%** of purchases follow the designed happy path | 43 process variants; top 3 cover 69.6% | — |
-| 2 | **Maverick buying**: 9.9% of spend has no PO (Marketing 29.9%) | Invoice arrives first, PO raised retroactively | €138k price premium |
-| 3 | **Approvals** add 2.9 days per step; 459 catalog orders < €1,000 waited 823 days in total, and only 6 were rejected | Approval heatmap, approver workload | 0.38 FTE freed |
-| 4 | **Single point of failure**: one Level-2 approver signs 85% of L2 approvals | Approver workload | Risk |
-| 5 | Only **76.6%** first-time 3-way match; paper invoices clear 7× slower than e-invoices | Invoice channel analysis | €13.6k handling |
-| 6 | **€41k** early-payment discounts lost (capture 71%) | Payment-term analysis | €41k |
-| 7 | **15 duplicate invoices paid twice** | Same supplier, amount, 30-day window | €106k |
+<div align="center">
+  <a href="https://p2p-process-mining.onrender.com">
+    <img src="docs/screenshots/01_overview.png" width="92%" alt="Executive overview: KPIs, value at stake and findings generated from the data"/>
+  </a>
+  <br/><sub><i>Executive overview: every number is calculated live from the event log. Click the image to open the live demo.</i></sub>
+</div>
 
-**€299k annual value at stake** → TO-BE business case: **€250k/yr, payback 5.8 months, 3-year ROI 526%**.
+<br/>
 
----
+## 📖 The story in 30 seconds
 
-## Screenshots
+A mid-sized German manufacturer handled **3,400 purchases (€17.45M) in 2025**. On paper, every purchase follows one clean path.
+In reality, **only 66% do**. This project answers the four questions every process owner asks:
 
-### Process map: discovered from 31,175 events, not drawn by hand
-Line width shows how often a path is taken. Red-bordered steps are rework or exceptions; curved lines
-jumping backwards are loops such as retroactive POs and duplicate invoices.
+<table>
+<tr>
+<td width="25%" align="center">🔍<br/><b>What really happens?</b><br/><sub>Process discovered from 31,175 system events, not from interviews alone</sub></td>
+<td width="25%" align="center">⏱️<br/><b>Where do we lose time?</b><br/><sub>Approval waits, invoice blocks, payment delays, down to the single case</sub></td>
+<td width="25%" align="center">💶<br/><b>What does it cost?</b><br/><sub><b>€299k a year</b> in price premiums, duplicate payments, lost discounts and manual work</sub></td>
+<td width="25%" align="center">🚀<br/><b>What do we do about it?</b><br/><sub>TO-BE design, <b>€250k/yr</b> business case, prioritised backlog with owners</sub></td>
+</tr>
+</table>
 
-![Process map discovered from the event log](docs/screenshots/02_process_map.png)
+### The process: designed vs. real
 
-### Bottlenecks: where purchases wait, and for whom
-![Approval heatmap by department and level, trend over the year](docs/screenshots/03_bottlenecks.png)
+```mermaid
+flowchart LR
+    S(["Start"]) --> PR["Create<br/>requisition"]
+    PR --> AP{"Approval<br/>L1 / L2 / L3"}
+    AP --> PO["Create<br/>purchase order"]
+    PO --> GR["Goods<br/>receipt"]
+    GR --> INV["Receive<br/>invoice"]
+    INV --> CL["Clear<br/>invoice"]
+    CL --> PAY["Pay"]
+    PAY --> E(["End"])
 
-### Case explorer: the full story of a single purchase
-A maverick purchase: the invoice arrives first, gets blocked, and the PO is created 9 days later.
+    AP -. "rework 9.3%" .-> PR
+    S -. "maverick buying 10.2%<br/>(no PO)" .-> INV
+    INV -. "retroactive PO" .-> PO
+    INV -. "blocked 23%" .-> BL["Block &<br/>resolve"]
+    BL -.-> CL
+    INV -. "duplicate" .-> DUP["Reject<br/>duplicate"]
 
-![Case drawer with event timeline](docs/screenshots/04_case_explorer.png)
+    classDef happy fill:#DBEAFE,stroke:#2563EB,color:#0B1220
+    classDef pain fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    classDef ends fill:#0B1220,stroke:#0B1220,color:#FFFFFF
+    class PR,AP,PO,GR,INV,CL,PAY happy
+    class BL,DUP pain
+    class S,E ends
+```
 
-### What-if simulator: the TO-BE business case
-![Simulator with improvement levers, savings, payback and ROI](docs/screenshots/05_simulator.png)
+<sub>Solid lines are the designed happy path; dotted lines are deviations found in the event log.</sub>
 
-### Improvement backlog: prioritised, owned, audited
-![Kanban backlog with MoSCoW priority, owner and value](docs/screenshots/06_backlog.png)
+<br/>
 
-### SQL Lab: every insight is backed by a documented query
-![SQL Lab with query library and results](docs/screenshots/07_sql_lab.png)
+## 💡 Key findings
 
-### Dark mode
-![Executive overview in dark mode](docs/screenshots/08_overview_dark.png)
+| # | Finding | Evidence | Impact |
+|:-:|---|---|---|
+| 1 | Only **66%** of purchases follow the designed happy path | 43 process variants; the top 3 cover 69.6% | Root of everything below |
+| 2 | **Maverick buying:** 9.9% of spend has no PO (Marketing: **29.9%**) | Invoice arrives first, PO is raised afterwards | **€138k** price premium |
+| 3 | **Approvals** add 2.9 days per step. 459 catalog orders under €1,000 waited **823 days** in total, and only **6** were rejected | Approval heatmap, approver workload | **0.38 FTE** freed |
+| 4 | **Single point of failure:** one Level-2 approver signs **85%** of all L2 approvals | Approver workload | Continuity risk |
+| 5 | Only **76.6%** first-time 3-way match. Paper invoices clear **7× slower** than e-invoices | Invoice channel analysis | **€13.6k** handling |
+| 6 | **€41k** early-payment discounts lost (capture rate 71%) | Payment-term analysis | **€41k** |
+| 7 | **15 duplicate invoices paid twice** | Same supplier, same amount, within 30 days | **€106k** |
 
----
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## What is inside
+```mermaid
+pie showData
+    title Annual value at stake (€k)
+    "Off-contract price premium" : 138
+    "Duplicate payments" : 106
+    "Lost early-payment discounts" : 41
+    "Manual invoice handling" : 13.6
+```
 
-### The application (12 views)
+</td>
+<td width="50%" valign="top">
 
-| Area | View | What it answers |
+### 📈 TO-BE business case
+
+| Lever | €/year |
+|---|---:|
+| Duplicate-invoice detection | 100,772 |
+| "No PO, No Pay" policy | 92,111 |
+| Capture early-payment discounts | 28,732 |
+| Raise Level-2 approval threshold | 17,019 |
+| E-invoicing (XRechnung / ZUGFeRD) | 7,332 |
+| Auto-approve catalog orders < €1,000 | 4,324 |
+| **Total** | **€250,290** |
+
+**Payback 5.8 months · 3-year ROI 526% · 613 hours freed**
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/02_process_map.png" alt="Process map discovered from the event log"/><p align="center"><b>Process map</b><br/><sub>Discovered from the event log; frequency and wait-time modes</sub></p></td>
+<td width="50%"><img src="docs/screenshots/03_bottlenecks.png" alt="Approval heatmap by department and level"/><p align="center"><b>Bottlenecks</b><br/><sub>Approval wait by department × level, and over the year</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/04_case_explorer.png" alt="Case drawer with the event timeline of one purchase"/><p align="center"><b>Case explorer</b><br/><sub>One maverick purchase: invoice first, PO created 9 days later</sub></p></td>
+<td width="50%"><img src="docs/screenshots/05_simulator.png" alt="What-if simulator with levers, savings, payback and ROI"/><p align="center"><b>What-if simulator</b><br/><sub>Move a lever and the business case recalculates</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/06_backlog.png" alt="Improvement backlog Kanban board"/><p align="center"><b>Improvement backlog</b><br/><sub>MoSCoW, owner, KPI and a full audit trail</sub></p></td>
+<td width="50%"><img src="docs/screenshots/07_sql_lab.png" alt="SQL Lab with the query library"/><p align="center"><b>SQL Lab</b><br/><sub>The 11 documented queries behind every insight</sub></p></td>
+</tr>
+</table>
+
+<details>
+<summary><b>🌙 Dark mode</b></summary>
+<br/>
+<img src="docs/screenshots/08_overview_dark.png" alt="Executive overview in dark mode"/>
+</details>
+
+<br/>
+
+## 🧭 What's inside the app
+
+| Area | View | The question it answers |
 |---|---|---|
-| Analyse | **Executive overview** | KPIs with targets, value at stake, findings generated from the data |
-| | **Process map** | Process discovered from the event log: frequency and performance mode, rare-path filter, variant filter |
-| | **Variants** | Which paths do cases take, and how far from the happy path? |
-| | **Bottlenecks** | Approval heatmap (department × level), approver workload, seasonal trend |
-| | **Compliance** | Maverick buying, retroactive POs, 3-way-match exceptions |
-| | **Payments & cash** | On-time payment, Skonto capture, duplicates, invoice channels |
-| | **Suppliers** | Spend, price variance and invoice-block rate per supplier |
-| | **Case explorer** | Drill into any purchase: timeline, documents, **persistent analyst notes** |
-| Improve | **What-if simulator** | TO-BE levers → annual value, hours saved, payback, ROI; **saved scenarios** |
-| | **Improvement backlog** | Kanban with MoSCoW, owner, KPI and a **full audit trail**; CSV export |
-| Tools | **SQL Lab** | The 11 SQL queries behind every insight, runnable in a read-only sandbox |
-| | **BA deliverables** | BRD, BPMN, user stories, UAT and the findings report, rendered in the app |
+| **Analyse** | 📊 Executive overview | How healthy is P2P, and where is the money? |
+| | 🗺️ Process map | What does the process *really* look like? |
+| | 🔀 Variants | Which paths do purchases take, and how far from the happy path? |
+| | ⏱️ Bottlenecks | Who and what makes purchases wait? |
+| | 🛡️ Compliance | Where is procurement bypassed? |
+| | 💶 Payments & cash | Are we paying on time and taking our discounts? |
+| | 🏭 Suppliers | Which suppliers cause price variance and invoice blocks? |
+| | 🔎 Case explorer | What happened to *this* purchase? (with persistent analyst notes) |
+| **Improve** | 🎛️ What-if simulator | What is each fix worth? (saved scenarios) |
+| | 📋 Improvement backlog | Who does what, by when, and what changed? (audit trail, CSV export) |
+| **Tools** | 🧮 SQL Lab | Show me the query behind that number. (read-only sandbox) |
+| | 📚 BA deliverables | BRD, BPMN, user stories, UAT and the findings report, inside the app |
 
-Global filters (department, category, period) recalculate every view. Light and dark themes.
+Global filters (department, category, period) recalculate every view.
 
-### The BA deliverables (`docs/`)
+<br/>
 
-| Document | Content |
-|---|---|
-| [01 Business Requirements Document](docs/01_Business_Requirements_Document.md) | Objectives, scope, stakeholders (RACI), FR/NFR with MoSCoW, GDPR, KPIs, risks |
-| [02 Process Analysis AS-IS / TO-BE](docs/02_Process_Analysis_AS-IS_TO-BE.md) | Method, SIPOC, BPMN models, pain points with root causes, solution scoring, business case |
-| [03 User Stories](docs/03_User_Stories.md) | Epics and stories with Gherkin acceptance criteria |
-| [04 UAT Test Cases](docs/04_UAT_Test_Cases.md) | 23 test cases with traceability to the requirements |
-| [05 Findings & Recommendations](docs/05_Findings_and_Recommendations.md) | Management summary and roadmap |
-| [06 Data Model & Method](docs/06_Data_Model_and_Method.md) | ER model, event-log design, KPI definitions, data-generation assumptions |
-| [BPMN AS-IS](docs/bpmn/as_is.svg) / [TO-BE](docs/bpmn/to_be.svg) | Swimlane models: 6 lanes, numbered pain points and improvements |
-| [SQL query library](docs/sql/p2p_analysis_queries.sql) | Every analysis query, documented by business question |
+## ⚙️ How it works
 
----
+### Analyst workflow
 
-## Run it
-
-**Try it online first:** https://p2p-process-mining.onrender.com (no installation needed).
-
-To run it on your own computer you need **Python 3.10+**. No Node, no build step, no external services.
-
-```powershell
-.\run.ps1
+```mermaid
+flowchart LR
+    A["🗣️ Discover<br/><sub>interviews, SIPOC</sub>"] --> B["🗄️ Extract<br/><sub>ERP tables → event log</sub>"]
+    B --> C["⛏️ Mine<br/><sub>map, variants, waits</sub>"]
+    C --> D["✅ Validate<br/><sub>walk cases with owners</sub>"]
+    D --> E["🎯 Root cause<br/><sub>5 Whys, fishbone</sub>"]
+    E --> F["✏️ TO-BE<br/><sub>BPMN, options scored</sub>"]
+    F --> G["💶 Business case<br/><sub>simulator, ROI</sub>"]
+    G --> H["📋 Backlog<br/><sub>owners, KPIs, audit</sub>"]
+    classDef step fill:#EFF6FF,stroke:#2563EB,color:#0B1220
+    class A,B,C,D,E,F,G,H step
 ```
 
-This creates a virtual environment, installs the 3 dependencies and starts the app at
-**http://127.0.0.1:8000** (interactive API docs at `/docs`). On first start the dataset is generated
-automatically (about 3 seconds). On macOS or Linux use `./run.sh`.
+### Architecture
 
-Manual alternative:
+```mermaid
+flowchart TB
+    U(["👤 Analyst / Manager<br/>browser"])
 
-```powershell
-python -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt
-python -m uvicorn backend.app:app --port 8000
+    subgraph FE["🎨 Frontend · vanilla JavaScript, no framework"]
+        direction LR
+        R["Router · filters · theme"]
+        V["12 views"]
+        C["Hand-built SVG charts"]
+    end
+
+    subgraph BE["⚙️ Backend · FastAPI"]
+        direction LR
+        API["REST API<br/>+ Pydantic validation"]
+        AN["analytics.py<br/>process mining in SQL"]
+        SIM["simulator.py<br/>TO-BE business case"]
+        SQL["sql_lab.py<br/>read-only sandbox"]
+    end
+
+    subgraph DB["🗄️ SQLite · data/p2p.db"]
+        direction LR
+        M["Master data"]
+        T["Transactions"]
+        EL["Event log"]
+        W["Analyst workspace<br/>(persistent)"]
+    end
+
+    U --> FE
+    FE -- "JSON over HTTP" --> API
+    API --> AN & SIM & SQL
+    AN & SIM & SQL --> DB
+    API -- "writes + audit trail" --> W
+
+    classDef fe fill:#EFF6FF,stroke:#2563EB,color:#0B1220
+    classDef be fill:#ECFDF5,stroke:#059669,color:#064E3B
+    classDef db fill:#FFF7ED,stroke:#EA580C,color:#7C2D12
+    class R,V,C fe
+    class API,AN,SIM,SQL be
+    class M,T,EL,W db
 ```
 
-Reset the data (this also removes your notes, initiatives and scenarios): `.\run.ps1 -Reset`.
+### Data model: 4 layers, 15 tables
 
-### Tests
+```mermaid
+erDiagram
+    DEPARTMENTS ||--o{ EMPLOYEES : employs
+    DEPARTMENTS ||--o{ REQUISITIONS : raises
+    EMPLOYEES ||--o{ APPROVALS : decides
+    REQUISITIONS ||--o{ APPROVALS : "needs"
+    REQUISITIONS |o--o| PURCHASE_ORDERS : "becomes"
+    SUPPLIERS ||--o{ PURCHASE_ORDERS : receives
+    PURCHASE_ORDERS ||--o{ GOODS_RECEIPTS : "delivered by"
+    PURCHASE_ORDERS |o--o{ INVOICES : "billed by"
+    SUPPLIERS ||--o{ INVOICES : sends
+    INVOICES ||--o{ PAYMENTS : "settled by"
+    CASES ||--|{ EVENT_LOG : "has events"
+    CASES ||--o{ CASE_NOTES : "annotated by"
+    INITIATIVES ||--o{ INITIATIVE_HISTORY : "audited by"
+
+    CASES {
+        text id PK
+        real amount_eur
+        real cycle_days
+        int maverick
+        int happy_path
+        text variant
+    }
+    EVENT_LOG {
+        int id PK
+        text case_id FK
+        text activity
+        text ts
+        text resource
+    }
+    INITIATIVES {
+        int id PK
+        text title
+        text priority
+        text status
+        real impact_eur
+    }
+```
+
+<sub>The <b>event log</b> (case ID, activity, timestamp, resource) is the standard input format for process-mining tools such as Celonis and is the heart of this project.</sub>
+
+### Engineering highlights
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Backend**
+- Process discovery in pure SQL: directly-follows graph with `LEAD()` window functions
+- Custom `MEDIAN` and `P90` aggregates registered in SQLite
+- Pydantic validation on every write; status changes written to an audit table
+- **5-layer SQL sandbox:** read-only connection · SELECT/WITH only · single statement · SQLite authorizer · 4 s timeout + 500-row cap
+
+</td>
+<td width="50%" valign="top">
+
+**Frontend**
+- Every chart hand-built in SVG: tooltips, crosshairs, no chart library
+- Colour-blind-safe palette, validated for light *and* dark mode
+- Responsive layout, deep links (`#/cases/C-001011`)
+- 21 automated UAT checks, each view responds in < 1 s
+
+</td>
+</tr>
+</table>
+
+### Continuous deployment
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as Developer
+    participant GH as GitHub
+    participant R as Render
+    participant GA as GitHub Actions
+    Dev->>GH: git push (main)
+    par Deploy
+        GH->>R: webhook
+        R->>R: pip install · start uvicorn
+    and Verify
+        GH->>GA: run "Deploy to Render"
+        loop every 15 s
+            GA->>R: GET /api/health
+            R-->>GA: live commit SHA
+        end
+        GA->>R: smoke test /api/overview
+        GA-->>GH: ✅ production deployment recorded
+    end
+```
+
+<br/>
+
+## 📚 BA deliverables
+
+| | Document | What's inside |
+|:-:|---|---|
+| 📄 | [**01 · Business Requirements Document**](docs/01_Business_Requirements_Document.md) | Objectives, scope, stakeholders (RACI), FR/NFR with MoSCoW, GDPR, KPIs, risks |
+| 🔄 | [**02 · Process Analysis AS-IS / TO-BE**](docs/02_Process_Analysis_AS-IS_TO-BE.md) | Method, SIPOC, BPMN models, pain points and root causes, solution scoring, business case |
+| 🧩 | [**03 · User Stories**](docs/03_User_Stories.md) | Epics and stories with Gherkin acceptance criteria |
+| ✅ | [**04 · UAT Test Cases**](docs/04_UAT_Test_Cases.md) | 23 test cases traced back to the requirements |
+| 📢 | [**05 · Findings & Recommendations**](docs/05_Findings_and_Recommendations.md) | Management summary and roadmap |
+| 🗃️ | [**06 · Data Model & Method**](docs/06_Data_Model_and_Method.md) | ER model, event-log design, KPI definitions, data-generation assumptions |
+| 🗺️ | [**BPMN AS-IS**](docs/bpmn/as_is.svg) · [**BPMN TO-BE**](docs/bpmn/to_be.svg) | Swimlane models with 6 lanes, numbered pain points and improvements |
+| 🧮 | [**SQL query library**](docs/sql/p2p_analysis_queries.sql) | Every analysis query, documented by business question |
+
+<details>
+<summary><b>🗺️ Preview: BPMN AS-IS model</b></summary>
+<br/>
+<img src="docs/bpmn/as_is.svg" alt="BPMN AS-IS swimlane model with numbered pain points"/>
+</details>
+
+<details>
+<summary><b>🗺️ Preview: BPMN TO-BE model</b></summary>
+<br/>
+<img src="docs/bpmn/to_be.svg" alt="BPMN TO-BE swimlane model with numbered improvements"/>
+</details>
+
+<br/>
+
+## 🚀 Run it locally
+
+> [!TIP]
+> **No installation needed to look around:** open the **[live demo](https://p2p-process-mining.onrender.com)**.
+> It runs on a free plan, so if it has been idle the first load takes 30–60 seconds.
+
+**Requirements:** Python 3.10+. No Node, no build step, no external services.
+
+```powershell
+git clone https://github.com/gohilniral09-droid/p2p-process-mining.git
+cd p2p-process-mining
+.\run.ps1          # Windows: creates a venv, installs 3 packages, starts the app
+```
+
+```bash
+./run.sh           # macOS / Linux
+```
+
+Then open **http://127.0.0.1:8000** (interactive API docs at `/docs`). On first start the dataset is generated
+automatically in about 3 seconds. `.\run.ps1 -Reset` rebuilds it (and clears your notes, initiatives and scenarios).
+
+<details>
+<summary><b>🧪 Run the automated UAT checks</b></summary>
+<br/>
 
 With the app running:
 
@@ -137,81 +402,84 @@ With the app running:
 python tests/uat_api_check.py http://127.0.0.1:8000
 ```
 
-This runs 21 automated UAT checks: KPI reconciliation, filters, note persistence, input validation,
-the audit trail, scenarios, SQL sandbox security and performance (each view < 1 s).
+21 checks: KPI reconciliation against SQL, filters, note persistence, input validation, audit trail,
+saved scenarios, SQL sandbox security (DELETE / multi-statement / PRAGMA rejected) and performance (each view < 1 s).
 
----
+</details>
 
-## Architecture
-
-```
-frontend/ (vanilla ES modules, no framework)       backend/ (FastAPI)
-┌──────────────────────────────────────┐   JSON    ┌─────────────────────────────────────┐
-│ app.js       router, filters, theme  │ ───────▶ │ app.py        REST API + validation │
-│ charts.js    SVG charts (no library) │          │ analytics.py  process-mining SQL    │
-│ pages/*      12 views                │ ◀─────── │ simulator.py  TO-BE business case   │
-└──────────────────────────────────────┘          │ sql_lab.py    read-only sandbox     │
-                                                  └──────────────┬──────────────────────┘
-                                                                 ▼
-                                                  SQLite  data/p2p.db  (4 layers, 15 tables)
-```
-
-**Data model: 4 layers**
-1. **Master data:** departments, employees, suppliers
-2. **Transactions:** requisitions, approvals, purchase orders, goods receipts, invoices, payments
-3. **Process mining:** `cases` and `event_log` (case id, activity, timestamp, resource): the standard event-log format
-4. **Analyst workspace (persistent):** initiatives and their history (audit trail), case notes, saved scenarios
-
-**Backend highlights**
-- Process discovery in SQL: directly-follows graph with `LEAD()` window functions; custom `MEDIAN` and `P90` aggregates
-- Pydantic validation on every write; status changes are written to an audit table
-- SQL Lab security in 5 layers: read-only connection, SELECT/WITH only, single statement, SQLite authorizer, 4 s timeout and 500-row cap
-
-**Frontend highlights**
-- Every chart is hand-built SVG: hover tooltips, crosshairs and a validated colour-blind-safe palette
-- Light/dark themes, responsive layout, deep links (for example `#/cases/C-001011`)
-
-### API (selection)
+<details>
+<summary><b>🔌 API reference (selection)</b></summary>
+<br/>
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/overview` · `/api/process-map` · `/api/variants` · `/api/bottlenecks` | Analytics; all accept `dept`, `cat`, `start`, `end` |
-| GET | `/api/cases` · `/api/cases/{id}` | Case list (flags, search, sort, paging) and case detail |
-| POST/DELETE | `/api/cases/{id}/notes` · `/api/notes/{id}` | Analyst notes |
-| GET/POST/PATCH/DELETE | `/api/initiatives` | Improvement backlog; PATCH writes the history |
-| GET | `/api/initiatives.csv` | Excel-ready export (semicolon, UTF-8 BOM) |
-| POST | `/api/simulate` · `/api/scenarios` | Business-case simulation and saved scenarios |
-| POST | `/api/sql/run` | Read-only SQL sandbox |
+| `GET` | `/api/overview` · `/api/process-map` · `/api/variants` · `/api/bottlenecks` | Analytics; all accept `dept`, `cat`, `start`, `end` |
+| `GET` | `/api/compliance` · `/api/payments` · `/api/suppliers` | Compliance, cash and supplier analytics |
+| `GET` | `/api/cases` · `/api/cases/{id}` | Case list (flags, search, sort, paging) and case detail |
+| `POST` `DELETE` | `/api/cases/{id}/notes` · `/api/notes/{id}` | Analyst notes |
+| `GET` `POST` `PATCH` `DELETE` | `/api/initiatives` | Improvement backlog; `PATCH` writes the audit history |
+| `GET` | `/api/initiatives.csv` | Excel-ready export (semicolon, UTF-8 BOM) |
+| `POST` | `/api/simulate` · `/api/scenarios` | Business-case simulation and saved scenarios |
+| `POST` | `/api/sql/run` | Read-only SQL sandbox |
+| `GET` | `/api/health` | Liveness check and deployed commit |
 
----
+Full interactive docs: **[/docs](https://p2p-process-mining.onrender.com/docs)**
 
-## Project structure
+</details>
+
+<details>
+<summary><b>📁 Project structure</b></summary>
+<br/>
 
 ```
-p2p-lens/
+p2p-process-mining/
 ├── backend/        app.py · analytics.py · simulator.py · sql_lab.py · db.py · schema.sql · generate_data.py
 ├── frontend/       index.html · assets/css/app.css · assets/js/{app,core,charts}.js · assets/js/pages/*
-├── docs/           6 BA documents · bpmn/ · sql/
+├── docs/           6 BA documents · bpmn/ · sql/ · screenshots/
 ├── tests/          uat_api_check.py
 ├── tools/          render_bpmn.py · export_sql.py · capture_screenshots.py
 ├── .github/        workflows/deploy.yml (records each Render release as a GitHub deployment)
 ├── data/           p2p.db (generated, git-ignored)
-├── run.ps1 · run.sh · requirements.txt
+└── run.ps1 · run.sh · requirements.txt
 ```
 
----
+</details>
 
-## Skills demonstrated
+<br/>
 
-| BA competency | Where |
+## 🎓 Skills demonstrated
+
+| BA competency | Where to see it |
 |---|---|
-| Requirements engineering (BRD, FR/NFR, MoSCoW, RACI) | `docs/01` |
-| Process modelling (BPMN 2.0 swimlanes, AS-IS / TO-BE) | `docs/02`, `docs/bpmn/` |
-| Process mining and data analysis (event logs, variants, bottlenecks) | Process map, Variants, Bottlenecks |
-| SQL (window functions, CTEs, aggregates) | SQL Lab, `docs/sql/` |
-| Business case and ROI | What-if simulator, `docs/02` §6 |
-| Agile artefacts (epics, user stories, Gherkin) | `docs/03` |
-| Testing (UAT, traceability, automated checks) | `docs/04`, `tests/` |
-| Stakeholder communication (management summary, roadmap) | `docs/05`, Executive overview |
-| Dashboarding and KPI design | Overview, all analytics views |
-| Compliance awareness (GDPR, segregation of duties, audit trail) | `docs/01` §7, backlog history |
+| 📝 Requirements engineering (BRD, FR/NFR, MoSCoW, RACI) | [`docs/01`](docs/01_Business_Requirements_Document.md) |
+| 🔄 Process modelling (BPMN 2.0 swimlanes, AS-IS / TO-BE) | [`docs/02`](docs/02_Process_Analysis_AS-IS_TO-BE.md), [`docs/bpmn/`](docs/bpmn) |
+| ⛏️ Process mining & data analysis (event logs, variants, bottlenecks) | Process map, Variants, Bottlenecks |
+| 🧮 SQL (window functions, CTEs, custom aggregates) | SQL Lab, [`docs/sql/`](docs/sql/p2p_analysis_queries.sql) |
+| 💶 Business case & ROI | What-if simulator, [`docs/02`](docs/02_Process_Analysis_AS-IS_TO-BE.md) |
+| 🧩 Agile artefacts (epics, user stories, Gherkin) | [`docs/03`](docs/03_User_Stories.md) |
+| ✅ Testing (UAT, traceability, automated checks) | [`docs/04`](docs/04_UAT_Test_Cases.md), [`tests/`](tests) |
+| 📢 Stakeholder communication (management summary, roadmap) | [`docs/05`](docs/05_Findings_and_Recommendations.md), Executive overview |
+| 📊 Dashboard & KPI design | Overview and all analytics views |
+| 🛡️ Compliance awareness (GDPR, segregation of duties, audit trail) | [`docs/01`](docs/01_Business_Requirements_Document.md), backlog history |
+
+<br/>
+
+<!-- ============================== FOOTER ============================== -->
+<div align="center">
+
+### 👋 Built by **Niral Gohil**, Business Analyst
+
+<sub>Process analysis · Requirements engineering · Data-driven improvement</sub>
+
+<p>
+  <a href="https://github.com/gohilniral09-droid"><img src="https://img.shields.io/badge/GitHub-gohilniral09--droid-181717?style=for-the-badge&logo=github" alt="GitHub profile"/></a>
+  <a href="https://p2p-process-mining.onrender.com"><img src="https://img.shields.io/badge/Live%20demo-open-2563EB?style=for-the-badge&logo=render&logoColor=white" alt="Live demo"/></a>
+</p>
+
+<sub>If this case study was useful, a ⭐ on the repo is appreciated.</sub>
+
+<a href="#top">⬆ Back to top</a>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,50:1E3A8A,100:2563EB&height=130&section=footer&animation=fadeIn" width="100%" alt=""/>
+
+</div>
