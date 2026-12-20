@@ -66,22 +66,22 @@ In reality, **only 66% do**. This project answers the four questions every proce
 ### The process: designed vs. real
 
 ```mermaid
-flowchart LR
-    S(["Start"]) --> PR["Create<br/>requisition"]
-    PR --> AP{"Approval<br/>L1 / L2 / L3"}
-    AP --> PO["Create<br/>purchase order"]
-    PO --> GR["Goods<br/>receipt"]
-    GR --> INV["Receive<br/>invoice"]
-    INV --> CL["Clear<br/>invoice"]
-    CL --> PAY["Pay"]
+flowchart TB
+    S(["Start"]) --> PR["Create requisition"]
+    PR --> AP{"Approval L1 / L2 / L3"}
+    AP --> PO["Create purchase order"]
+    PO --> GR["Goods receipt"]
+    GR --> INV["Receive invoice"]
+    INV --> CL["Clear invoice"]
+    CL --> PAY["Pay invoice"]
     PAY --> E(["End"])
 
     AP -. "rework 9.3%" .-> PR
-    S -. "maverick buying 10.2%<br/>(no PO)" .-> INV
+    S -. "maverick buying 10.2% (no PO)" .-> INV
     INV -. "retroactive PO" .-> PO
-    INV -. "blocked 23%" .-> BL["Block &<br/>resolve"]
+    INV -. "blocked 23%" .-> BL["Block & resolve invoice"]
     BL -.-> CL
-    INV -. "duplicate" .-> DUP["Reject<br/>duplicate"]
+    INV -. "duplicate" .-> DUP["Reject duplicate invoice"]
 
     classDef happy fill:#DBEAFE,stroke:#2563EB,color:#0B1220
     classDef pain fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
@@ -107,9 +107,7 @@ flowchart LR
 | 6 | **€41k** early-payment discounts lost (capture rate 71%) | Payment-term analysis | **€41k** |
 | 7 | **15 duplicate invoices paid twice** | Same supplier, same amount, within 30 days | **€106k** |
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### 💶 Where the €299k goes
 
 ```mermaid
 pie showData
@@ -119,9 +117,6 @@ pie showData
     "Lost early-payment discounts" : 41
     "Manual invoice handling" : 13.6
 ```
-
-</td>
-<td width="50%" valign="top">
 
 ### 📈 TO-BE business case
 
@@ -135,11 +130,13 @@ pie showData
 | Auto-approve catalog orders < €1,000 | 4,324 |
 | **Total** | **€250,290** |
 
-**Payback 5.8 months · 3-year ROI 526% · 613 hours freed**
+<div align="center">
 
-</td>
-</tr>
-</table>
+| 💰 Annual savings | ⏳ Payback | 📈 3-year ROI | 🕒 Capacity freed |
+|:-:|:-:|:-:|:-:|
+| **€250k** | **5.8 months** | **526%** | **613 h** (0.38 FTE) |
+
+</div>
 
 <br/>
 
@@ -194,14 +191,20 @@ Global filters (department, category, period) recalculate every view.
 ### Analyst workflow
 
 ```mermaid
-flowchart LR
-    A["🗣️ Discover<br/><sub>interviews, SIPOC</sub>"] --> B["🗄️ Extract<br/><sub>ERP tables → event log</sub>"]
-    B --> C["⛏️ Mine<br/><sub>map, variants, waits</sub>"]
-    C --> D["✅ Validate<br/><sub>walk cases with owners</sub>"]
-    D --> E["🎯 Root cause<br/><sub>5 Whys, fishbone</sub>"]
-    E --> F["✏️ TO-BE<br/><sub>BPMN, options scored</sub>"]
-    F --> G["💶 Business case<br/><sub>simulator, ROI</sub>"]
-    G --> H["📋 Backlog<br/><sub>owners, KPIs, audit</sub>"]
+flowchart TB
+    subgraph AN["🔍 Understand the AS-IS"]
+        direction LR
+        A["🗣️ Discover<br/>interviews, SIPOC"] --> B["🗄️ Extract<br/>ERP tables → event log"]
+        B --> C["⛏️ Mine<br/>map, variants, waits"]
+        C --> D["✅ Validate<br/>walk cases with owners"]
+    end
+    subgraph IM["🚀 Design the TO-BE"]
+        direction LR
+        E["🎯 Root cause<br/>5 Whys, fishbone"] --> F["✏️ TO-BE<br/>BPMN, options scored"]
+        F --> G["💶 Business case<br/>simulator, ROI"]
+        G --> H["📋 Backlog<br/>owners, KPIs, audit"]
+    end
+    AN --> IM
     classDef step fill:#EFF6FF,stroke:#2563EB,color:#0B1220
     class A,B,C,D,E,F,G,H step
 ```
