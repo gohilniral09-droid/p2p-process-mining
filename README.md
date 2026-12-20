@@ -110,6 +110,7 @@ flowchart TB
 ### 💶 Where the €299k goes
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"pie1": "#2563EB", "pie2": "#DC2626", "pie3": "#F59E0B", "pie4": "#10B981", "pieStrokeColor": "#FFFFFF", "pieStrokeWidth": "2px", "pieOuterStrokeWidth": "0px", "pieSectionTextColor": "#FFFFFF", "pieTitleTextSize": "18px", "pieLegendTextSize": "14px"}}}%%
 pie showData
     title Annual value at stake (€k)
     "Off-contract price premium" : 138
