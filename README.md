@@ -1,5 +1,8 @@
 # P2P Lens: Procure-to-Pay Process Mining & Improvement Case Study
 
+### 🔗 [Live demo: p2p-process-mining.onrender.com](https://p2p-process-mining.onrender.com)
+<sub>Hosted on a free plan: if the app has been idle, the first load takes 30–60 seconds while it wakes up.</sub>
+
 > A full business-analysis case study, delivered as a working product: from raw ERP records to a
 > discovered process, quantified pain points, a TO-BE design with a business case, and a tracked
 > improvement backlog.
@@ -100,7 +103,9 @@ Global filters (department, category, period) recalculate every view. Light and 
 
 ## Run it
 
-Requires **Python 3.10+**. No Node, no build step, no external services.
+**Try it online first:** https://p2p-process-mining.onrender.com (no installation needed).
+
+To run it on your own computer you need **Python 3.10+**. No Node, no build step, no external services.
 
 ```powershell
 .\run.ps1
