@@ -4,21 +4,36 @@ import * as analyse from './pages/analyse.js';
 import * as cases from './pages/cases.js';
 import * as improve from './pages/improve.js';
 import * as tools from './pages/tools.js';
+import { initFx, watch, initPalette, initProgress, markVisited, resetProgress, intro, SHOT } from './fx.js';
 
 const PAGES = {
-  overview: { title: 'Executive overview', sub: 'Procure-to-Pay health, FY 2025: where value leaks and why', filters: true, render: analyse.overview },
-  process: { title: 'Process map', sub: 'Discovered from the event log: every activity, every path, every wait', filters: true, render: analyse.processMap },
-  variants: { title: 'Process variants', sub: 'How many ways does one purchase actually run?', filters: true, render: analyse.variants },
-  bottlenecks: { title: 'Bottlenecks', sub: 'Where cases wait, and who they wait for', filters: true, render: analyse.bottlenecks },
-  compliance: { title: 'Compliance & invoice quality', sub: 'Maverick buying, 3-way-match exceptions and duplicate payments', filters: true, render: analyse.compliance },
-  payments: { title: 'Payments & cash', sub: 'Payment punctuality, early-payment discounts (Skonto) and invoice channels', filters: true, render: analyse.payments },
-  suppliers: { title: 'Suppliers', sub: 'Spend, delivery reliability and invoice quality per supplier', filters: true, render: analyse.suppliers },
-  cases: { title: 'Case explorer', sub: 'Drill into individual purchases: full timeline, documents and analyst notes', filters: true, render: cases.page },
-  simulator: { title: 'What-if simulator', sub: 'TO-BE business case: model the improvement levers on real 2025 data', filters: false, render: improve.simulator },
-  backlog: { title: 'Improvement backlog', sub: 'Prioritised initiatives with owner, KPI, impact and a full audit trail', filters: false, render: improve.backlog },
-  sql: { title: 'SQL Lab', sub: 'The SQL behind every insight: run read-only queries against the P2P database', filters: false, render: tools.sqlLab },
-  docs: { title: 'BA deliverables', sub: 'BRD, BPMN AS-IS / TO-BE, user stories, UAT and the findings report', filters: false, render: tools.docs },
+  overview: { title: 'Executive overview', icon: 'grid', sub: 'FY 2025 at a glance: how healthy is Procure-to-Pay, and where does value leak?', filters: true, render: analyse.overview,
+    teaser: 'Start with the big picture: €299k a year at stake.' },
+  process: { title: 'Process map', icon: 'flow', sub: 'Discovered from the event log, not drawn by hand: every step, every path, every wait', filters: true, render: analyse.processMap,
+    teaser: 'Watch 3,400 purchases flow through 15 steps, and spot the detours.' },
+  variants: { title: 'Process variants', icon: 'branch', sub: 'One process on paper. How many ways does a purchase really run?', filters: true, render: analyse.variants,
+    teaser: 'Compare the designed path with the ones people actually take.' },
+  bottlenecks: { title: 'Bottlenecks', icon: 'clock', sub: 'Where purchases sit and wait, and who they are waiting for', filters: true, render: analyse.bottlenecks,
+    teaser: 'Find the approval queues that add days, not control.' },
+  compliance: { title: 'Compliance & invoice quality', icon: 'shield', sub: 'Buying without a PO, blocked invoices and money paid twice', filters: true, render: analyse.compliance,
+    teaser: 'Uncover maverick buying and duplicate payments.' },
+  payments: { title: 'Payments & cash', icon: 'euro', sub: 'Paid on time? Discounts captured? Which invoice channels cost the most?', filters: true, render: analyse.payments,
+    teaser: 'See how much Skonto slipped through the cracks.' },
+  suppliers: { title: 'Suppliers', icon: 'truck', sub: 'Who delivers on time, who invoices cleanly, and where the spend goes', filters: true, render: analyse.suppliers,
+    teaser: 'Rank suppliers by reliability and invoice quality.' },
+  cases: { title: 'Case explorer', icon: 'search', sub: 'Open any purchase and replay its full story: timeline, documents and analyst notes', filters: true, render: cases.page,
+    teaser: 'Replay a single purchase from request to payment.' },
+  simulator: { title: 'What-if simulator', icon: 'sliders', sub: 'Pull the TO-BE levers and watch the business case update on real 2025 data', filters: false, render: improve.simulator,
+    teaser: 'Move the sliders and build the business case yourself.' },
+  backlog: { title: 'Improvement backlog', icon: 'kanban', sub: 'From insight to action: prioritised initiatives with owner, KPI, impact and audit trail', filters: false, render: improve.backlog,
+    teaser: 'Turn findings into a prioritised delivery plan.' },
+  sql: { title: 'SQL Lab', icon: 'db', sub: 'No black boxes: run the exact read-only SQL behind every insight', filters: false, render: tools.sqlLab,
+    teaser: 'Check the numbers yourself with live SQL.' },
+  docs: { title: 'BA deliverables', icon: 'doc', sub: 'The paperwork behind the project: BRD, BPMN, user stories, UAT and findings', filters: false, render: tools.docs,
+    teaser: 'Read the BRD, BPMN models, user stories and UAT.' },
 };
+const ORDER = Object.keys(PAGES);
+const TITLES = Object.fromEntries(ORDER.map(k => [k, PAGES[k].title]));
 
 let current = null;
 let renderSeq = 0;
@@ -30,8 +45,13 @@ async function route() {
   current = key;
   hideTip();
   $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.page === key));
+  const head = $('.page-head');
+  head.classList.remove('swap'); void head.offsetWidth; head.classList.add('swap');
   $('#pageTitle').textContent = page.title;
   $('#pageSub').textContent = page.sub;
+  renderStory(key);
+  markVisited(key, TITLES);
+  if (!rest.length) scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   $('#filters').classList.toggle('hidden', !page.filters);
   document.title = `${page.title} · P2P Lens`;
   $('#sidebar').classList.remove('open');
@@ -49,6 +69,43 @@ async function renderCurrent(args = []) {
     console.error(e);
     if (my === renderSeq) view.innerHTML = `<div class="card"><div class="empty">Could not load this page: ${esc(e.message)}</div></div>`;
   }
+}
+
+function renderStory(key) {
+  const i = ORDER.indexOf(key);
+  const prev = ORDER[i - 1], next = ORDER[i + 1] || ORDER[0];
+  const nextLabel = ORDER[i + 1] ? 'Next up' : 'Back to the start';
+  $('#story').innerHTML = `
+    ${prev ? `<a class="story-card prev" href="#/${prev}"><small>Previous</small><b><i data-icon="${PAGES[prev].icon}"></i>${PAGES[prev].title}</b></a>` : '<span></span>'}
+    <a class="story-card next" href="#/${next}"><small>${nextLabel} · ${i + 1} of ${ORDER.length}</small>
+      <b><i data-icon="${PAGES[next].icon}"></i>${PAGES[next].title}<i data-icon="arrow" class="go"></i></b><span>${PAGES[next].teaser}</span></a>`;
+  applyIcons($('#story'));
+}
+
+function paletteItems(q) {
+  const items = ORDER.map((k, i) => ({ group: 'Views', title: PAGES[k].title, sub: PAGES[k].teaser, icon: PAGES[k].icon, hint: String(i + 1 <= 9 ? i + 1 : ''), run: () => { location.hash = '#/' + k; } }));
+  const caseId = q.match(/^c-?(\d{1,6})$/i);
+  if (caseId) items.unshift({ group: 'Case', always: true, title: `Open case C-${caseId[1].padStart(6, '0')}`, sub: 'Full timeline, documents and notes', icon: 'search', run: () => { location.hash = `#/cases/C-${caseId[1].padStart(6, '0')}`; } });
+  const dark = document.documentElement.dataset.theme === 'dark';
+  items.push(
+    { group: 'Actions', title: dark ? 'Switch to light mode' : 'Switch to dark mode', sub: 'Theme', icon: dark ? 'sun' : 'moon', run: () => $('#themeBtn').click() },
+    { group: 'Actions', title: 'Reset all filters', sub: 'Department, category and period', icon: 'history', run: () => $('#fReset').click() },
+    { group: 'Actions', title: 'Download the event log (CSV)', sub: 'For Celonis, Disco, ProM or PM4Py', icon: 'download', run: () => { location.href = '/api/event-log.csv'; } },
+    { group: 'Actions', title: 'Replay the welcome intro', sub: 'The 10-second story', icon: 'play', run: () => showIntro(true) },
+    { group: 'Actions', title: 'Restart the exploration tour', sub: 'Reset your progress', icon: 'trophy', run: () => { resetProgress(); markVisited(current, TITLES); } },
+    { group: 'Links', title: 'API documentation', sub: 'Interactive OpenAPI docs', icon: 'external', run: () => open('/docs', '_blank') },
+    { group: 'Links', title: 'Source code on GitHub', sub: 'gohilniral09-droid/p2p-process-mining', icon: 'external', run: () => open('https://github.com/gohilniral09-droid/p2p-process-mining', '_blank') },
+  );
+  return items;
+}
+
+let overviewCache = null;
+async function showIntro(force = false) {
+  try {
+    overviewCache ??= await api('/api/overview');
+    const k = overviewCache.kpis;
+    intro({ cases: fmt.int(k.cases), events: fmt.int(state.meta.counts?.events ?? 0), atStake: fmt.eurK(overviewCache.opportunity.total), force });
+  } catch { /* intro is optional */ }
 }
 
 function initFilters(meta) {
@@ -95,6 +152,15 @@ async function boot() {
   initOverlays();
   applyIcons();
   initTheme();
+  initFx();
+  watch($('#view'));
+  initProgress(ORDER);
+  const palette = initPalette(paletteItems);
+  $('#cmdkBtn').addEventListener('click', palette.open);
+  addEventListener('keydown', (e) => {          // 1-9: jump to a view (when not typing)
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.querySelector('.cmdk.open, .modal.open, .drawer.open, .intro')) return;
+    const n = +e.key; if (n >= 1 && n <= 9) location.hash = '#/' + ORDER[n - 1];
+  });
   $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
   try {
     state.meta = await api('/api/meta');
@@ -108,6 +174,7 @@ async function boot() {
   let lastW = innerWidth;
   addEventListener('resize', debounce(() => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; renderCurrent(); } }, 250));
   route();
+  showIntro();
 }
 
 boot();

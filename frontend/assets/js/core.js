@@ -98,6 +98,10 @@ const P = {
   history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
   external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  command: '<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/>',
 };
 const iconCache = {};
 export function iconUrl(name) {
@@ -148,9 +152,10 @@ export function bindTips(root) {
 export function toast(msg, err = false) {
   const el = document.createElement('div');
   el.className = `toast${err ? ' err' : ''}`;
-  el.textContent = msg;
+  el.setAttribute('role', err ? 'alert' : 'status');
+  el.innerHTML = `<span class="toast-ic">${icon(err ? 'alert' : /unlocked|complete/i.test(msg) ? 'sparkle' : 'check')}</span><span>${esc(msg)}</span><i class="toast-bar"></i>`;
   document.getElementById('toasts').appendChild(el);
-  setTimeout(() => el.remove(), 3200);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 3600);
 }
 
 // ---------------------------------------------------------------- drawer & modal

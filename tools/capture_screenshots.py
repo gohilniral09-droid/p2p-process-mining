@@ -24,14 +24,14 @@ BROWSERS = [
 
 # file name, route, window height
 SHOTS = [
-    ("01_overview.png", "/?theme=light#/overview", 1000),
-    ("02_process_map.png", "/?theme=light#/process", 1240),
-    ("03_bottlenecks.png", "/?theme=light#/bottlenecks", 1000),
-    ("04_case_explorer.png", "/?theme=light#/cases/C-001011", 900),
-    ("05_simulator.png", "/?theme=light#/simulator", 1000),
-    ("06_backlog.png", "/?theme=light#/backlog", 640),
-    ("07_sql_lab.png", "/?theme=light#/sql", 900),
-    ("08_overview_dark.png", "/?theme=dark#/overview", 1000),
+    ("01_overview.png", "/?shot=1&theme=light#/overview", 1000),
+    ("02_process_map.png", "/?shot=1&theme=light#/process", 1240),
+    ("03_bottlenecks.png", "/?shot=1&theme=light#/bottlenecks", 1000),
+    ("04_case_explorer.png", "/?shot=1&theme=light#/cases/C-001011", 900),
+    ("05_simulator.png", "/?shot=1&theme=light#/simulator", 1000),
+    ("06_backlog.png", "/?shot=1&theme=light#/backlog", 640),
+    ("07_sql_lab.png", "/?shot=1&theme=light#/sql", 900),
+    ("08_overview_dark.png", "/?shot=1&theme=dark#/overview", 1000),
 ]
 
 

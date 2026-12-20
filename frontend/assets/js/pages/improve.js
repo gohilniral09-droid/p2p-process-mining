@@ -1,6 +1,7 @@
 // Improve: What-if simulator (TO-BE business case) and improvement backlog (Kanban with audit trail)
 import { api, fmt, esc, $, $$, icon, loading, modal, toast, debounce, tipRows, seriesColor, applyIcons } from '../core.js';
 import { hbars } from '../charts.js';
+import { confetti } from '../fx.js';
 
 // ====================================================================== SIMULATOR
 const LEVERS = [
@@ -83,7 +84,8 @@ export async function simulator(view, { isCurrent }) {
     const name = $('#scName').value.trim() || `Scenario ${new Date().toLocaleString('en-GB')}`;
     await api('/api/scenarios', { method: 'POST', body: { name, levers: sim.levers, assumptions: sim.assumptions } });
     $('#scName').value = '';
-    toast('Scenario saved');
+    toast(`Scenario “${name}” saved. Load it any time below.`);
+    confetti({ count: 90, origin: { x: e.submitter?.getBoundingClientRect().left ?? innerWidth / 2, y: e.submitter?.getBoundingClientRect().top ?? innerHeight / 2 } });
     loadScenarios(view, isCurrent);
   });
   run();
@@ -178,7 +180,8 @@ export async function backlog(view, { isCurrent }) {
     const it = items.find(i => i.id === +dragId);
     if (it && it.status !== col.dataset.status) {
       await api(`/api/initiatives/${dragId}`, { method: 'PATCH', body: { status: col.dataset.status } });
-      toast(`Moved to ${col.dataset.status}`);
+      if (col.dataset.status === 'Done') { toast(`Delivered: “${it.title}” is done. Value realised.`); confetti({ origin: { x: e.clientX, y: e.clientY } }); }
+      else toast(`Moved to ${col.dataset.status}`);
       backlog(view, { isCurrent });
     }
     dragId = null;

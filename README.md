@@ -186,6 +186,19 @@ pie showData
 
 Global filters (department, category, period) recalculate every view.
 
+### ✨ Built to be explored
+
+| Feature | What it does |
+|---|---|
+| 🎬 **Welcome intro** | A 10-second animated story that sets the scene on the first visit |
+| ⌨️ **Command palette** | <kbd>Ctrl</kbd> <kbd>K</kbd> (or <kbd>/</kbd>) jumps to any view, opens a case by ID (`C-001011`) or runs an action; keys <kbd>1</kbd>–<kbd>9</kbd> switch views |
+| 🌊 **Living process map** | Particles flow along every path, so the busiest routes are visible at a glance |
+| 📈 **Charts that build themselves** | Lines draw in, bars grow, heatmap cells pop and KPIs count up |
+| 🏆 **Exploration tour** | The sidebar tracks which of the 12 views you have seen; finish them all for a celebration |
+| 🧭 **Story navigation** | Every page ends with "Next up", so the analysis reads like a guided storyline |
+| 🎉 **Moments of delight** | Confetti when a scenario is saved or an initiative reaches *Done*, spotlight cards, glass toasts |
+| ♿ **Respectful motion** | All animation switches off for users who prefer reduced motion |
+
 <br/>
 
 ## ⚙️ How it works
@@ -356,7 +369,7 @@ sequenceDiagram
 | 📄 | [**01 · Business Requirements Document**](docs/01_Business_Requirements_Document.md) | Objectives, scope, stakeholders (RACI), FR/NFR with MoSCoW, GDPR, KPIs, risks |
 | 🔄 | [**02 · Process Analysis AS-IS / TO-BE**](docs/02_Process_Analysis_AS-IS_TO-BE.md) | Method, SIPOC, BPMN models, pain points and root causes, solution scoring, business case |
 | 🧩 | [**03 · User Stories**](docs/03_User_Stories.md) | Epics and stories with Gherkin acceptance criteria |
-| ✅ | [**04 · UAT Test Cases**](docs/04_UAT_Test_Cases.md) | 25 test cases traced back to the requirements, plus the defect log |
+| ✅ | [**04 · UAT Test Cases**](docs/04_UAT_Test_Cases.md) | 26 test cases traced back to the requirements, plus the defect log |
 | 📢 | [**05 · Findings & Recommendations**](docs/05_Findings_and_Recommendations.md) | Management summary and roadmap |
 | 🗃️ | [**06 · Data Model & Method**](docs/06_Data_Model_and_Method.md) | ER model, event-log design, KPI definitions, data-generation assumptions |
 | 🗺️ | [**BPMN AS-IS**](docs/bpmn/as_is.svg) · [**BPMN TO-BE**](docs/bpmn/to_be.svg) | Swimlane models with 6 lanes, numbered pain points and improvements |

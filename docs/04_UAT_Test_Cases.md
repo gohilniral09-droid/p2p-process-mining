@@ -44,10 +44,11 @@
 | TC-23 | NFR-04 | Dark mode | Toggle theme | All views readable; charts re-coloured; choice remembered | ✅ Pass |
 | TC-24 | US-02 | Event-log export | Click "Event log (CSV)" on the Process map | CSV with case_id, activity, timestamp, resource; row count equals `SELECT COUNT(*) FROM event_log`; respects filters | ✅ Pass |
 | TC-25 | NFR-04 | Mobile layout | Open every view at 375 px width | No sideways scrolling; content stacks in one column | ✅ Pass |
+| TC-26 | NFR-04 | Navigation & accessibility | Press Ctrl K, type `c-1011`, press Enter; then enable "reduce motion" in the OS | Case C-001011 opens; with reduced motion, all animation is switched off and content shows immediately | ✅ Pass |
 
-> Automated: 22 API checks (`tests/uat_api_check.py`) run on every push via GitHub Actions. UI-only cases (drag & drop, CSV download, scenario load, dark mode, mobile) were executed manually in the browser.
+> Automated: 22 API checks (`tests/uat_api_check.py`) run on every push via GitHub Actions. UI-only cases (drag & drop, CSV download, scenario load, dark mode, mobile, command palette) were executed manually in the browser.
 
-**Result:** 25 / 25 passed · 0 open defects · release recommended.
+**Result:** 26 / 26 passed · 0 open defects · release recommended.
 
 ## 3. Defect log (release 1.0, during testing)
 | ID | Found in | Description | Severity | Fix | Status |
