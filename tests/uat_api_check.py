@@ -103,7 +103,7 @@ check("TC-19 DELETE rejected", s == 400 and "Only SELECT" in m)
 s, m = call("POST", "/api/sql/run", {"sql": "WITH x AS (SELECT 1) SELECT * FROM x; DROP TABLE cases"})
 check("TC-20 multi-statement rejected", s == 400 and "one statement" in m)
 s, m = call("POST", "/api/sql/run", {"sql": "SELECT * FROM pragma_table_info('cases')"})
-check("TC-21 authorizer blocks PRAGMA", s == 400 and "not allowed" in m)
+check("TC-21 authorizer blocks PRAGMA", s == 400 and "not allowed" in m, "" if s == 400 else f"HTTP {s}: {str(m)[:120]}")
 check("TC-19b data unchanged", call("POST", "/api/sql/run", {"sql": "SELECT COUNT(*) FROM cases"})[1]["rows"][0][0] == ov["kpis"]["cases"])
 
 # TC-24: event-log export (standard process-mining format)

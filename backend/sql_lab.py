@@ -39,6 +39,10 @@ def run(sql: str) -> dict:
         raise ValueError("Only one statement at a time is allowed.")
     if not re.match(r"(?is)^(select|with)\b", body):
         raise ValueError("Only SELECT (or WITH … SELECT) queries are allowed in the SQL Lab.")
+    # Belt and braces: PRAGMA table-valued functions and engine internals are blocked here too,
+    # because how the authorizer reports them differs between SQLite versions.
+    if re.search(r"(?i)\bpragma_\w+\s*\(|\bsqlite_\w+|\bload_extension\s*\(", body):
+        raise ValueError("That operation is not allowed in the read-only SQL Lab.")
     conn = db.connect_readonly()
     conn.set_authorizer(_authorizer)
     started = time.perf_counter()
